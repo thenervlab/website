@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NERVLAB Writing Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday team page, playful but tidy
+   IDEA three verbs, one per day: Wrangle Mon, Write Tue, Refine (and send) Wed
+   PICTURE three-day "manuscript history" strip: two open days, one sealed envelope
+   COLOUR charcoal hero band, white/near-black ground, teal lead, crimson for the mystery, orange spark
+   TYPE Source Serif 4 display + Inter text
+   LAYOUT title over full-width strip; day schedules as hanging-time lists in three columns, stacking on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121719);--ink:light-dark(#1c2328,#e8ecee);--mute:light-dark(#5b6870,#9aa7ad);--rule:light-dark(#dfe4e6,#2a3338);--panel:light-dark(#f3f7f7,#182024);--teal:#0BBCA2;--tealink:light-dark(#08806e,#3fd8c1);--crim:#A00936;--crimink:light-dark(#A00936,#ff6b8a);--orange:#FF950A;--char:#36454F;--navy:#223558}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--char);color:#f4f7f6}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;max-width:16ch}
+.lede{font-size:17px;max-width:60ch;color:#d3dcdf;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-size:14px;color:#b8c5ca}
+.meta b{color:#fff;font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,40px)}
+.stage{position:relative;border-radius:14px;padding:18px 18px 20px;background:#2c3942;border:1px solid #4a5a64;min-height:190px;display:flex;flex-direction:column}
+.stage .st{font-size:14px;color:#9fb1b8}
+.stage .word{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:700;color:#fff;margin:4px 0 2px}
+.stage .day{font-weight:600;color:var(--teal)}
+.stage .where{margin-top:auto;font-size:14px;color:#cdd8dc}
+.stage .bar{height:8px;border-radius:4px;background:#46545d;margin:14px 0 12px;overflow:hidden}
+.stage .bar i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.stage.sealed{background:var(--crim);border-color:#c51d4f}
+.stage.sealed .day{color:#ffd3dd}.stage.sealed .st{color:#ffc2cf}.stage.sealed .bar{background:#7c0629}.stage.sealed .bar i{background:var(--orange)}
+.seal{position:absolute;right:16px;top:16px;width:58px;height:58px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:none}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:65ch}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.dcol h3{font-size:24px}
+.dcol .tag{font-size:14px;color:var(--mute);margin:4px 0 14px}
+.dcol .tag b{color:var(--tealink);font-weight:600}
+.dcol.mys .tag b{color:var(--crimink)}
+ol.sched{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.sched .t{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sched .w{font-weight:600}
+.sched .n{display:block;font-size:14px;color:var(--mute);font-weight:400}
+.sched li.sp .w{color:var(--tealink)}
+.sched li.br .w,.sched li.br .t{color:var(--mute);font-weight:500}
+.sched li.key{background:color-mix(in srgb,var(--orange) 12%,transparent)}
+.envelope{border:2px dashed var(--crimink);border-radius:14px;padding:18px;margin-top:2px}
+.envelope p{margin:0 0 10px}
+.envelope ul{margin:0;padding-left:18px}
+.envelope li{margin:4px 0}
+.alt{background:var(--panel)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.card h3{font-size:21px}
+.card .who{font-size:14px;color:var(--mute);margin:2px 0 12px}
+.card .done{font-weight:600;border-left:4px solid var(--teal);padding:2px 0 2px 10px;margin:0 0 12px}
+.card ol{margin:0;padding-left:20px;font-size:15px}
+.card li{margin:3px 0}
+.card.hon .done{border-color:var(--crim)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px)}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.check input{width:22px;height:22px;accent-color:#0BBCA2;margin-top:2px}
+.check label{cursor:pointer}
+.check .n{display:block;font-size:14px;color:var(--mute)}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0}
+.rules li{counter-increment:r;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--rule)}
+.rules li::before{content:counter(r);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:600 14px/30px Inter,sans-serif;text-align:center}
+.rules b{display:block}
+.dod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;list-style:none;padding:0;margin:14px 0 0}
+.dod li{padding-left:26px;position:relative}
+.dod li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:3px;border:2px solid var(--tealink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+.mx{display:grid;grid-template-columns:8.5em repeat(19,minmax(5.4em,1fr)) minmax(24em,3fr);min-width:1600px;grid-template-rows:auto auto repeat(5,minmax(0,1fr));font-size:13px}
+.mx .h{padding:8px 4px;text-align:center;font-weight:600;border-bottom:1px solid var(--rule);background:var(--panel)}
+.mx .h small{display:block;font-weight:400;color:var(--mute)}
+.mx .dh{grid-column:span 6;text-align:left;padding:8px 10px;font-weight:700;background:var(--panel);border-bottom:1px solid var(--rule)}
+.mx .dh.d2{grid-column:span 6}.mx .dh.d3{grid-column:span 7}
+.mx .p{padding:8px 10px;font-weight:600;border-bottom:1px solid var(--rule);display:flex;align-items:center;position:sticky;left:0;background:var(--bg);z-index:1}
+.mx .c{margin:3px 2px;padding:6px 6px;border-radius:6px;line-height:1.25;color:#fff;display:flex;align-items:center;min-height:52px}
+.mx .fin{margin:3px 4px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--rule);font-size:13px;line-height:1.35;color:var(--ink);display:flex;align-items:center}
+.mx .dh.fh{grid-column:span 1}
+.mx .c.clinic{background:#FDF7DD;color:#36454F;border:1px solid #d9cf9e}
+.mx .c.off{background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 6px,transparent 6px,transparent 12px);color:var(--mute)}
+.mx .c.unstick{background:transparent;border:2px solid var(--char);color:var(--ink)}
+.dstart{border-left:2px solid var(--ink)}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:22px}
+.fl div{border-radius:12px;padding:14px 16px;background:var(--bg);border:1px solid var(--rule);border-top:6px solid var(--pc)}
+.fl b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:20px;margin-bottom:4px}
+.bring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:30px;padding:20px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+.bring h3{font-size:21px;margin-bottom:8px}.bring ul{margin:0;padding-left:20px}.bring li{margin:3px 0}
+@media(max-width:700px){.bring{grid-template-columns:minmax(0,1fr)}}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,3vw,40px);padding-top:clamp(20px,3vw,32px);border-top:1px solid #4a5a64}
+.intro h2{font-size:clamp(22px,2.4vw,28px);color:#fff;margin-bottom:10px}
+.intro p{color:#d3dcdf;margin:0 0 10px;max-width:60ch}
+.hero .dod{margin-top:0;color:#e6ecee}.hero .dod li::before{border-color:#0BBCA2}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:900px){.days{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.strip{grid-template-columns:minmax(0,1fr)}.stage{min-height:0}.seal{width:46px;height:46px}}
+@media(prefers-reduced-motion:no-preference){.stage .bar i{animation:grow 1.2s ease-out both}@keyframes grow{from{width:0}}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <h1>NERVLAB Writing Retreat 2026</h1>
+  <div class="strip" aria-label="The three days">
+   <div class="stage"><span class="st">The plan</span><span class="word">Wrangle</span><span class="day">Day 1 · Mon 7 Dec</span><div class="bar"><i style="width:33%"></i></div><span class="where">43.G01 · 9:00 AM – 4:00 PM<br>Tasks on the board, papers storyboarded, figures in hand</span></div>
+   <div class="stage"><span class="st">The plan</span><span class="word">Write</span><span class="day">Day 2 · Tue 8 Dec</span><div class="bar"><i style="width:66%"></i></div><span class="where">43.G01 · 9:00 AM – 4:00 PM<br>Every section drafted, clinic feedback acted on</span></div>
+   <div class="stage sealed"><svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#7c0629"/><circle cx="30" cy="30" r="21" fill="none" stroke="#ff950a" stroke-width="2" stroke-dasharray="3 4"/><text x="30" y="38" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="24" font-weight="700" fill="#ffd3dd">?</text></svg><span class="st">The plan</span><span class="word">Refine</span><span class="day">Day 3 · Wed 9 Dec</span><div class="bar"><i style="width:100%"></i></div><span class="where">Location sealed · 7:45 AM – back by 6:50 PM<br>Polish, then send</span></div>
+  </div>
+  <div class="intro">
+   <div>
+    <h2>Why we're here</h2>
+    <p>Three days of protected time for the job that always gets pushed aside: turning finished science into finished papers. Most of us aren't starting from scratch; the stories are already in our theses and drafts, and this week is about converting them to polished products – or at least minimum viable ones!</p>
+    <p>Similar to Focus Fridays, we will work in sprints, break everything into small steps, and help each other get unstuck. By Wednesday afternoon, everyone sends something real to a real reader.</p>
+   </div>
+   <div>
+    <h2>What "submission-ready" means</h2>
+    <ul class="dod">
+   <li>Every figure final, with a legend</li><li>All sections drafted, abstract last</li><li>Within the journal's word and figure limits</li><li>References complete and in the journal's style</li><li>Methods detailed enough to reproduce</li><li>Data and code in an organised, repository-ready folder</li><li>Read aloud once, end to end</li><li>Sent to Dezerae with a cover note</li>
+  </ul>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap"><a href="#schedule">Schedule</a><a href="#map">Sprint map</a><a href="#before">Before Monday</a><a href="#rules">Ground rules</a></div></nav>
+
+<section class="band" id="schedule">
+ <div class="wrap">
+  <h2>The schedule</h2>
+  <p class="sub">Same rhythm as Focus Fridays: 50 minutes on, 10 off, with tasks on our dedicated retreat board. Each morning starts with a vibe check, then lock in til lunch!</p>
+  <div class="days">
+   <div class="dcol"><h3>Monday · Wrangle</h3><p class="tag"><b>43.G01</b> · Tasks, storyboards, figures</p><ol class="sched" id="d1"></ol></div>
+   <div class="dcol"><h3>Tuesday · Write</h3><p class="tag"><b>43.G01</b> · Full drafts, plus the clinic</p><ol class="sched" id="d2"></ol></div>
+   <div class="dcol mys"><h3>Wednesday · Refine</h3><p class="tag"><b>Somewhere else</b> · Polish, then send</p>
+    <ol class="sched" id="d3"></ol>
+    <p style="font-size:14px;color:var(--mute);margin:10px 0 0">No guessing in the group chat.</p>
+   </div>
+  </div>
+  <div class="bring">
+   <div><h3>Bring every day</h3><ul><li>Laptop and charger</li><li>Headphones</li><li>Water bottle</li><li>Pens and highlighters</li><li>A printout of your draft or thesis to mark up</li><li>Your own lunch and coffee. Juices, fruit and sweets will be provided.</li></ul></div>
+   <div><h3>Wednesday extras</h3><ul><li>Laptop and phone <b>fully charged</b> before you leave home</li><li>An Opal or contactless card. Fares are about $11 each way (adult).</li><li>Comfortable shoes</li><li>We finish at 5:00 PM. Expect to be back at North Wollongong around 6:50 PM</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="map">
+ <div class="wrap">
+  <h2>Sprint map</h2>
+  <p class="sub">Who's doing what, sprint by sprint. The crimson cells are hands-on sprints with Dezerae. Stickies set your sprint tasks, but use this as a guide to batch your stickies and stay on track.</p>
+  <div class="legend" id="lg"></div>
+  <div class="scroll" tabindex="0" aria-label="Sprint map, scrolls sideways"><div class="mx" id="mx"></div></div>
+ </div>
+</section>
+
+<section class="band" id="before">
+ <div class="wrap two">
+  <div>
+   <h2>Before Monday</h2>
+   <p class="sub">About 30 minutes. Please do it by Friday 4 December. Ticks are saved in this browser only.</p>
+   <ul class="check" id="chk"></ul>
+  </div>
+  <div id="rules">
+   <h2>Ground rules</h2>
+   <ol class="rules">
+    <li><b>Sprints are sacred</b>Turn notifications off. Your inbox will survive.</li>
+    <li><b>Figures before words</b>Results text describes figures, so lock the figures first.</li>
+    <li><b>Breaks are real breaks</b>Stand up, move, and look at something far away.</li>
+    <li><b>Messy beats blank; done is better than perfect</b>Draft badly, then fix it. Don't polish sentences on Day 1.</li>
+    <li><b>Stuck for one sprint? Raise the flag</b>Put the red card on your laptop and Dezerae will come to you.</li>
+    <li><b>Small stickies, lots of ticks</b>Break every task into its smallest steps. "Make Fig 3" becomes: gather data and design the layout, prepare the panel scripts, polish in Inkscape, write the legend. Expect several ticks per sprint.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+
+<script>
+{
+const d1=[["8:50","Arrive, coffee, set up","We start at 9 sharp",""],["9:00","Vibe check + brain dump","15 min: everything for all three days onto the board in its smallest steps, plus your Finish line sticky","key"],["9:15","Chunk check in pairs","15 min: break every sticky down until it can't be split any further","key"],["9:30","Sprint 1: set up and storyboard","New paper? Set up its folder from our GitHub template. Then a topic sentence for every paragraph and a take-home message for every figure","sp"],["10:20","Break","","br"],["10:30","Sprint 2","","sp"],["11:20","Break","","br"],["11:30","Sprint 3","","sp"],["12:20","Lunch","40 min, away from screens","br"],["1:00","Sprint 4","","sp"],["1:50","Break","","br"],["2:00","Sprint 5","","sp"],["2:50","Break","","br"],["3:00","Sprint 6","","sp"],["3:50","Wrap and park downhill","Drag stickies to DONE, then write tomorrow's first sentence","key"],["4:00","Close","",""]];
+const d2=[["8:50","Arrive, coffee","We start at 9 sharp",""],["9:00","Check-in and sticky review","30 min: vibe check, what moved yesterday, re-sort today's stickies, flag blockers","key"],["9:30","Sprint 1","","sp"],["10:20","Break","","br"],["10:30","Sprint 2","Choose the Results page and figure you'll swap","sp"],["11:20","Break","","br"],["11:30","Sprint 3: clinic in pairs","25 min swapping one Results page and its figure, then 25 min acting on the feedback","key"],["12:20","Lunch","40 min","br"],["1:00","Sprint 4","","sp"],["1:50","Break","","br"],["2:00","Sprint 5","","sp"],["2:50","Break","","br"],["3:00","Sprint 6","","sp"],["3:50","Wrap and Day 3 briefing","Stickies to DONE, final check for travel plans","key"],["4:00","Close","",""]];
+const chk=[["Pick your target journal","Download its author guidelines, word limits and figure limits"],["Gather your source files","Thesis document, raw data, figure files (Prism/R/Python/Illustrator) all in one folder"],["Starting a new paper? Find the GitHub paper template","You'll set up the paper folder from it in Sprint 1"],["Clear the decks","Turn on your out-of-office and close Teams for the time being"],["Have your draft open and ready","Know what you need to do before the brain dump!"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const d3=[["7:45","Meet at North Wollongong Station, Platform 1","",""],["7:59","Train departs","",""],["8:05","Train sprint","Offline: line edits on your printout. Luke does his brain dump with Dezerae","sp"],["8:55","Break","","br"],["9:00","The reveal","","key"],["9:35","Arrive, coffee","",""],["10:00","Settle in, vibe check, re-sort stickies","",""],["10:10","Sprint 1","","sp"],["11:00","Break","","br"],["11:10","Sprint 2","","sp"],["12:00","Lunch","40 min","br"],["12:40","Sprint 3","","sp"],["1:30","Break","","br"],["1:40","Sprint 4","","sp"],["2:30","Break","","br"],["2:40","Sprint 5: send-ready","","sp"],["3:30","Break","","br"],["3:40","Sprint 6: last fixes and cover notes","","sp"],["4:30","Pack up","","br"],["4:35","Showcase","Hit send live, then tally up the team's DONE stickies","key"],["4:50","Group photo","",""],["5:00","Close","Train home, back at North Wollongong by 6:50",""]];
+const row=r=>`<li class="${r[3]}"><span class="t">${r[0]}</span><span class="w">${esc(r[1])}${r[2]?`<span class="n">${esc(r[2])}</span>`:""}</span></li>`;
+document.getElementById("d1").innerHTML=d1.map(row).join("");
+document.getElementById("d2").innerHTML=d2.map(row).join("");
+document.getElementById("d3").innerHTML=d3.map(row).join("");
+const C={clinic:["","Clinic (feedback swap)",""],plan:["#FF950A","Set up / storyboard","#3d2300"],draft:["#08806e","Draft / trim","#fff"],fig:["#520B56","Figures / data","#fff"],polish:["#223558","Edit / polish","#fff"],with:["#A00936","Hands-on with Dezerae","#fff"],send:["#FF4242","Send","#fff"],unstick:["","Office hours",""],off:["","Not there",""]};
+const cols=[["D1","S1","9:30"],["D1","S2","10:30"],["D1","S3","11:30"],["D1","S4","1:00"],["D1","S5","2:00"],["D1","S6","3:00"],["D2","S1","9:30"],["D2","S2","10:30"],["D2","S3","11:30"],["D2","S4","1:00"],["D2","S5","2:00"],["D2","S6","3:00"],["D3","Train","8:05"],["D3","S1","10:10"],["D3","S2","11:10"],["D3","S3","12:40"],["D3","S4","1:40"],["D3","S5","2:40"],["D3","S6","3:40"]];
+const P=[
+["Dezerae",[["with","Stephanie: set-up + storyboard"],["with","Stephanie: data inventory"],["draft","Grant B: aims"],["draft","Grant B: aims"],["with","Aquilina: figures"],["fig","Grant B: prelim figures"],["with","Nikkita: P2 set-up + storyboard"],["with","Nikkita: P2 new figure"],["clinic","Clinic with Stephanie"],["draft","Grant B: approach"],["draft","Grant B: approach"],["unstick","Office hours"],["with","Luke: brain dump + chunk check"],["with","Luke: set-up + storyboard"],["polish","Grant A: line edit"],["polish","Grant A: edits in"],["draft","Grant B: significance"],["with","Luke: new figure"],["send","Send Grant A + B draft"]]],
+["Aquilina",[["plan","Figure audit"],["fig","Figures"],["fig","Figures"],["fig","Figures"],["with","Figures with Dezerae"],["polish","Legends"],["draft","Results to match figures"],["draft","Results"],["clinic","Clinic with Nikkita"],["draft","Discussion"],["draft","Discussion"],["polish","Tighten Intro"],["polish","Full read (print)"],["draft","Abstract + title"],["polish","Refs + journal format"],["polish","SI + data/code folder"],["polish","Cover letter + checklist"],["polish","Last pass"],["send","Send to Dezerae"]]],
+["Nikkita",[["polish","P1: reverse outline"],["polish","P1: revise Results"],["polish","P1: revise Results"],["polish","P1: revise Discussion"],["polish","P1: refs"],["send","P1: abstract, format, send"],["with","P2: template + storyboard with Dezerae"],["with","P2: new figure with Dezerae"],["clinic","Clinic with Aquilina"],["fig","P2: new figure"],["draft","P2: trim Methods"],["draft","P2: trim Results"],["plan","Mark up thesis (print)"],["draft","P2: trim Results"],["draft","P2: cut Intro"],["draft","P2: cut Discussion"],["draft","P2: Discussion"],["polish","P2: abstract + refs"],["send","Send P2"]]],
+["Stephanie",[["plan","Template + storyboard"],["with","Data inventory with Dezerae"],["fig","Rebuild figures"],["fig","Rebuild figures"],["draft","Methods"],["polish","Refs + notes"],["draft","Results"],["draft","Results"],["clinic","Clinic with Dezerae"],["draft","Results"],["draft","Intro"],["draft","Intro"],["polish","Read-through (print)"],["draft","Discussion"],["draft","Discussion"],["draft","Discussion"],["draft","Abstract"],["polish","Refs"],["send","Send to Dezerae"]]],
+["Luke",[["off","Day 3 only"],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["with","Brain dump + chunk check with Dezerae"],["with","Template + storyboard with Dezerae"],["draft","Trim Methods"],["draft","Trim Results"],["draft","Trim Results"],["with","New figure with Dezerae"],["send","Abstract; send"]]]];
+document.getElementById("lg").innerHTML=Object.entries(C).map(([k,v])=>`<span><i style="${k==="unstick"?"border:2px solid var(--char)":k==="off"?"background:var(--panel)":k==="clinic"?"background:#FDF7DD;border:1px solid #d9cf9e":"background:"+v[0]}"></i>${v[1]}</span>`).join("");
+const ds=i=>i===0||i===6||i===12?"dstart":"";
+let h=`<div class="h" style="position:sticky;left:0;z-index:2"></div><div class="dh dstart">Mon · 43.G01</div><div class="dh d2 dstart">Tue · 43.G01</div><div class="dh d3 dstart">Wed · away 🤫</div><div class="dh fh dstart">Finish line 🏁</div><div class="h" style="position:sticky;left:0;z-index:2;text-align:left">Who</div>`;
+const FL={Dezerae:["#FF950A","Grant B aims and approach drafted, Grant A edits returned."],Aquilina:["#4465e9","Submission-ready draft sent to Dezerae, with SI and a cover letter."],Nikkita:["#f87777","Paper 1 polished and sent on Monday. Paper 2 as a full draft trimmed from your thesis, with its new figure(s)."],Stephanie:["#4cb05e","Full first draft (a rough Discussion is fine) sent to Dezerae."],Luke:["#e085f4","Paper folder set up and storyboard agreed, Methods and Results trimmed, new figure started."]};
+const fin=n=>`<div class="fin dstart">${esc(FL[n][1])}</div>`;
+h+=cols.map((c,i)=>`<div class="h ${ds(i)}">${c[1]}<small>${c[2]}</small></div>`).join("")+`<div class="h dstart">By the showcase<small>Wed 4:35</small></div>`;
+h+=P.map(p=>`<div class="p">${esc(p[0])}</div>`+p[1].map((c,i)=>{const k=C[c[0]];const st=c[0]==="unstick"||c[0]==="off"||c[0]==="clinic"?"":`background:${k[0]};color:${k[2]}`;return `<div class="c ${c[0]} ${ds(i)}" style="${st}" title="${esc(k[1])}">${esc(c[1])}</div>`}).join("")+fin(p[0])).join("");
+document.getElementById("mx").innerHTML=h;
+let saved={};try{saved=JSON.parse(localStorage.getItem("nl-retreat-chk3")||"{}")}catch(e){}
+const list=document.getElementById("chk");
+list.innerHTML=chk.map((c,i)=>`<li><input type="checkbox" id="c${i}" ${saved[i]?"checked":""}><label for="c${i}">${esc(c[0])}<span class="n">${esc(c[1])}</span></label></li>`).join("");
+list.addEventListener("change",e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem("nl-retreat-chk3",JSON.stringify(saved))}catch(err){}});
+}
+</script>
+</body>
+</html>
