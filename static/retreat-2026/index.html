@@ -7,37 +7,37 @@
 <title>NERVLAB Writing Retreat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday team page, playful but tidy
    IDEA three verbs, one per day: Wrangle Mon, Write Tue, Refine (and send) Wed
    PICTURE three-day "manuscript history" strip: two open days, one sealed envelope
-   COLOUR charcoal hero band, white/near-black ground, teal lead, crimson for the mystery, orange spark
-   TYPE Source Serif 4 display + Inter text
+   COLOUR NERVLAB site (nervdark): near-black #111218, slate #4F5D75, burnt orange #e94a07
+   TYPE Roboto Slab headings + Roboto text, as on thenervlab.org
    LAYOUT title over full-width strip; day schedules as hanging-time lists in three columns, stacking on phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121719);--ink:light-dark(#1c2328,#e8ecee);--mute:light-dark(#5b6870,#9aa7ad);--rule:light-dark(#dfe4e6,#2a3338);--panel:light-dark(#f3f7f7,#182024);--teal:#0BBCA2;--tealink:light-dark(#08806e,#3fd8c1);--crim:#A00936;--crimink:light-dark(#A00936,#ff6b8a);--orange:#FF950A;--char:#36454F;--navy:#223558}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111218);--ink:light-dark(#111218,#fafafa);--mute:light-dark(#4F5D75,#a3abbd);--rule:light-dark(#e1e4ea,#262936);--panel:light-dark(#f4f5f8,#181a22);--teal:#e94a07;--tealink:light-dark(#c23c00,#ff7a3d);--crim:#e94a07;--crimink:light-dark(#c23c00,#ff7a3d);--orange:#e94a07;--char:#111218;--navy:#4F5D75}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--char);color:#f4f7f6}
-.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;max-width:16ch}
-.lede{font-size:17px;max-width:60ch;color:#d3dcdf;margin:14px 0 0}
-.meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-size:14px;color:#b8c5ca}
+.hero{background:var(--char);color:#fafafa;border-bottom:3px solid #e94a07}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.lede{font-size:17px;max-width:60ch;color:#d5d9e2;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-size:14px;color:#a3abbd}
 .meta b{color:#fff;font-weight:600}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,40px)}
-.stage{position:relative;border-radius:14px;padding:18px 18px 20px;background:#2c3942;border:1px solid #4a5a64;min-height:190px;display:flex;flex-direction:column}
-.stage .st{font-size:14px;color:#9fb1b8}
-.stage .word{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:700;color:#fff;margin:4px 0 2px}
+.stage{position:relative;border-radius:14px;padding:18px 18px 20px;background:#1c1e27;border:1px solid #4F5D75;min-height:190px;display:flex;flex-direction:column}
+.stage .st{font-size:14px;color:#a3abbd}
+.stage .word{font-family:"Roboto Slab",Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:700;color:#fff;margin:4px 0 2px}
 .stage .day{font-weight:600;color:var(--teal)}
-.stage .where{margin-top:auto;font-size:14px;color:#cdd8dc}
-.stage .bar{height:8px;border-radius:4px;background:#46545d;margin:14px 0 12px;overflow:hidden}
+.stage .where{margin-top:auto;font-size:14px;color:#d5d9e2}
+.stage .bar{height:8px;border-radius:4px;background:#2d303d;margin:14px 0 12px;overflow:hidden}
 .stage .bar i{display:block;height:100%;background:var(--teal);border-radius:4px}
-.stage.sealed{background:var(--crim);border-color:#c51d4f}
-.stage.sealed .day{color:#ffd3dd}.stage.sealed .st{color:#ffc2cf}.stage.sealed .bar{background:#7c0629}.stage.sealed .bar i{background:var(--orange)}
+.stage.sealed{background:#e94a07;border-color:#ff7a3d}
+.stage.sealed .day{color:#fff3ec}.stage.sealed .st{color:#ffe1d3}.stage.sealed .where{color:#fff3ec}.stage.sealed .bar{background:#a93504}.stage.sealed .bar i{background:#fafafa}
 .seal{position:absolute;right:16px;top:16px;width:58px;height:58px}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
 .nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
@@ -52,7 +52,7 @@ h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
 .dcol.mys .tag b{color:var(--crimink)}
 ol.sched{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
-.sched .t{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sched .t{font-family:"Roboto Slab",Georgia,serif;font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sched .w{font-weight:600}
 .sched .n{display:block;font-size:14px;color:var(--mute);font-weight:400}
 .sched li.sp .w{color:var(--tealink)}
@@ -74,12 +74,12 @@ ol.sched{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px)}
 .check{list-style:none;padding:0;margin:0}
 .check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.check input{width:22px;height:22px;accent-color:#0BBCA2;margin-top:2px}
+.check input{width:22px;height:22px;accent-color:#e94a07;margin-top:2px}
 .check label{cursor:pointer}
 .check .n{display:block;font-size:14px;color:var(--mute)}
 .rules{counter-reset:r;list-style:none;padding:0;margin:0}
 .rules li{counter-increment:r;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--rule)}
-.rules li::before{content:counter(r);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:600 14px/30px Inter,sans-serif;text-align:center}
+.rules li::before{content:counter(r);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:500 14px/30px Roboto,sans-serif;text-align:center}
 .rules b{display:block}
 .dod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;list-style:none;padding:0;margin:14px 0 0}
 .dod li{padding-left:26px;position:relative}
@@ -99,18 +99,18 @@ ol.sched{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .mx .dh.fh{grid-column:span 1}
 .mx .c.clinic{background:#FDF7DD;color:#36454F;border:1px solid #d9cf9e}
 .mx .c.off{background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 6px,transparent 6px,transparent 12px);color:var(--mute)}
-.mx .c.unstick{background:transparent;border:2px solid var(--char);color:var(--ink)}
+.mx .c.unstick{background:transparent;border:2px solid #36454F;color:var(--ink)}
 .dstart{border-left:2px solid var(--ink)}
 .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:22px}
 .fl div{border-radius:12px;padding:14px 16px;background:var(--bg);border:1px solid var(--rule);border-top:6px solid var(--pc)}
-.fl b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:20px;margin-bottom:4px}
+.fl b{display:block;font-family:"Roboto Slab",Georgia,serif;font-size:20px;margin-bottom:4px}
 .bring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:30px;padding:20px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
 .bring h3{font-size:21px;margin-bottom:8px}.bring ul{margin:0;padding-left:20px}.bring li{margin:3px 0}
 @media(max-width:700px){.bring{grid-template-columns:minmax(0,1fr)}}
-.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,3vw,40px);padding-top:clamp(20px,3vw,32px);border-top:1px solid #4a5a64}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,3vw,40px);padding-top:clamp(20px,3vw,32px);border-top:1px solid #4F5D75}
 .intro h2{font-size:clamp(22px,2.4vw,28px);color:#fff;margin-bottom:10px}
-.intro p{color:#d3dcdf;margin:0 0 10px;max-width:60ch}
-.hero .dod{margin-top:0;color:#e6ecee}.hero .dod li::before{border-color:#0BBCA2}
+.intro p{color:#d5d9e2;margin:0 0 10px;max-width:60ch}
+.hero .dod{margin-top:0;color:#e6ecee}.hero .dod li::before{border-color:#e94a07}
 @media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:900px){.days{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
@@ -125,7 +125,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="strip" aria-label="The three days">
    <div class="stage"><span class="st">The plan</span><span class="word">Wrangle</span><span class="day">Day 1 · Mon 7 Dec</span><div class="bar"><i style="width:33%"></i></div><span class="where">43.G01 · 9:00 AM – 4:00 PM<br>Tasks on the board, papers storyboarded, figures in hand</span></div>
    <div class="stage"><span class="st">The plan</span><span class="word">Write</span><span class="day">Day 2 · Tue 8 Dec</span><div class="bar"><i style="width:66%"></i></div><span class="where">43.G01 · 9:00 AM – 4:00 PM<br>Every section drafted, clinic feedback acted on</span></div>
-   <div class="stage sealed"><svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#7c0629"/><circle cx="30" cy="30" r="21" fill="none" stroke="#ff950a" stroke-width="2" stroke-dasharray="3 4"/><text x="30" y="38" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="24" font-weight="700" fill="#ffd3dd">?</text></svg><span class="st">The plan</span><span class="word">Refine</span><span class="day">Day 3 · Wed 9 Dec</span><div class="bar"><i style="width:100%"></i></div><span class="where">Location sealed · 7:45 AM – back by 6:50 PM<br>Polish, then send</span></div>
+   <div class="stage sealed"><svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#a93504"/><circle cx="30" cy="30" r="21" fill="none" stroke="#fafafa" stroke-width="2" stroke-dasharray="3 4"/><text x="30" y="38" text-anchor="middle" font-family="Roboto Slab,Georgia,serif" font-size="24" font-weight="700" fill="#ffffff">?</text></svg><span class="st">The plan</span><span class="word">Refine</span><span class="day">Day 3 · Wed 9 Dec</span><div class="bar"><i style="width:100%"></i></div><span class="where">Location sealed · 7:45 AM – back by 6:50 PM<br>Polish, then send</span></div>
   </div>
   <div class="intro">
    <div>
@@ -214,7 +214,7 @@ const P=[
 ["Nikkita",[["polish","P1: reverse outline"],["polish","P1: revise Results"],["polish","P1: revise Results"],["polish","P1: revise Discussion"],["polish","P1: refs"],["send","P1: abstract, format, send"],["with","P2: template + storyboard with Dezerae"],["with","P2: new figure with Dezerae"],["clinic","Clinic with Aquilina"],["fig","P2: new figure"],["draft","P2: trim Methods"],["draft","P2: trim Results"],["plan","Mark up thesis (print)"],["draft","P2: trim Results"],["draft","P2: cut Intro"],["draft","P2: cut Discussion"],["draft","P2: Discussion"],["polish","P2: abstract + refs"],["send","Send P2"]]],
 ["Stephanie",[["plan","Template + storyboard"],["with","Data inventory with Dezerae"],["fig","Rebuild figures"],["fig","Rebuild figures"],["draft","Methods"],["polish","Refs + notes"],["draft","Results"],["draft","Results"],["clinic","Clinic with Dezerae"],["draft","Results"],["draft","Intro"],["draft","Intro"],["polish","Read-through (print)"],["draft","Discussion"],["draft","Discussion"],["draft","Discussion"],["draft","Abstract"],["polish","Refs"],["send","Send to Dezerae"]]],
 ["Luke",[["off","Day 3 only"],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["off",""],["with","Brain dump + chunk check with Dezerae"],["with","Template + storyboard with Dezerae"],["draft","Trim Methods"],["draft","Trim Results"],["draft","Trim Results"],["with","New figure with Dezerae"],["send","Abstract; send"]]]];
-document.getElementById("lg").innerHTML=Object.entries(C).map(([k,v])=>`<span><i style="${k==="unstick"?"border:2px solid var(--char)":k==="off"?"background:var(--panel)":k==="clinic"?"background:#FDF7DD;border:1px solid #d9cf9e":"background:"+v[0]}"></i>${v[1]}</span>`).join("");
+document.getElementById("lg").innerHTML=Object.entries(C).map(([k,v])=>`<span><i style="${k==="unstick"?"border:2px solid #36454F":k==="off"?"background:var(--panel)":k==="clinic"?"background:#FDF7DD;border:1px solid #d9cf9e":"background:"+v[0]}"></i>${v[1]}</span>`).join("");
 const ds=i=>i===0||i===6||i===12?"dstart":"";
 let h=`<div class="h" style="position:sticky;left:0;z-index:2"></div><div class="dh dstart">Mon · 43.G01</div><div class="dh d2 dstart">Tue · 43.G01</div><div class="dh d3 dstart">Wed · away 🤫</div><div class="dh fh dstart">Finish line 🏁</div><div class="h" style="position:sticky;left:0;z-index:2;text-align:left">Who</div>`;
 const FL={Dezerae:["#FF950A","Grant B aims and approach drafted, Grant A edits returned."],Aquilina:["#4465e9","Submission-ready draft sent to Dezerae, with SI and a cover letter."],Nikkita:["#f87777","Paper 1 polished and sent on Monday. Paper 2 as a full draft trimmed from your thesis, with its new figure(s)."],Stephanie:["#4cb05e","Full first draft (a rough Discussion is fine) sent to Dezerae."],Luke:["#e085f4","Paper folder set up and storyboard agreed, Methods and Results trimmed, new figure started."]};
